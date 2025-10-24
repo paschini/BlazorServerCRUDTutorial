@@ -1,10 +1,15 @@
 using BlazorServerCRUDTutorial.Components;
+using BlazorServerCRUDTutorial.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddDbContext<DataContext>(options => options.UseInMemoryDatabase("videogames"));
+builder.Services.AddScoped<IGameService, GameService>();
 
 var app = builder.Build();
 

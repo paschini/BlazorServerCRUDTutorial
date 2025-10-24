@@ -1,0 +1,30 @@
+@page "/videogames"
+@using BlazorServerCRUDTutorial.Data
+@inject IGameService GameService
+
+<h1>Video Games</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Game</th>
+        <th>Developer</th>
+        <th>Release</th>
+    </tr>   
+    </thead>
+    <tbody>
+        @foreach (var game in GameService.Games)
+        {
+            <td>@game.Name</td>
+            <td>@game.Developer</td>
+            <td>@game.ReleaseDate</td>
+        }
+    </tbody>
+</table>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await GameService.LoadGames();
+    }
+}
